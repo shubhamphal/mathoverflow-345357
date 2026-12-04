@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow345357.hasCartanDet_exists_unique",
+    "Mathoverflow345357.truncatedPolynomial_isGreatAlgebra",
+    "Mathoverflow345357.cyclicNakayama_ncr_imp_pncr",
+    "Mathoverflow345357.cyclicNakayama_cartanDet_eq_stableMesh_minor",
+    "Mathoverflow345357.cyclicNakayama_isGreatAlgebra_iff",
+    "Mathoverflow345357.cyclicNakayama_isUnimodularGreatAlgebra_iff",
+    "Mathoverflow345357.question1_infinite_nontrivial_great_families",
+    "Mathoverflow345357.cyclicNakayama_loewyThree_cartanDet_spectrum",
+    "Mathoverflow345357.cyclicNakayama_sporadic_basicNCR_card",
+    "Mathoverflow345357.brauerTreeAlgebra_isSymmetric_and_finrank",
+    "Mathoverflow345357.brauerTreeAlgebra_ncr_imp_pncr",
+    "Mathoverflow345357.brauerTreeAlgebra_isGreatAlgebra_iff",
+    "Mathoverflow345357.brauerTreeAlgebra_isUnimodularGreatAlgebra_iff",
+    "Mathoverflow345357.brauerTreeAlgebra_three_edges_mult_one",
+    "Mathoverflow345357.brauerStar_algEquiv_cyclicNakayama",
+    "Mathoverflow345357.brauerTreeAlgebra_sharp_finrank_thresholds",
+    "Mathoverflow345357.mathoverflow_345357"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

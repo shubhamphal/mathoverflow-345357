@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Complete Classification of Great Self-Injective Cyclic Nakayama Algebras and Brauer Tree Algebras"
+  description: >-
+    Self-contained Lean 4 resolution of both Question 1 (affirmatively) and
+    Question 2 (negatively) of MathOverflow question 345357 ("On NCR for finite
+    dimensional algebras", asked by Mare on November 6, 2019) over every
+    universe-polymorphic field K (of arbitrary characteristic), together with
+    the companion 19-page AMS LaTeX paper in paper/mathoverflow_345357.tex.
+    Proves existence and uniqueness of the Cartan determinant, constructs a
+    universal split stable-tube engine linking Cartan determinants and finite
+    global dimension to principal minors and co-Pareto acyclicity, and derives
+    the complete classifications of great and unimodularly great connected
+    self-injective cyclic Nakayama algebras N_K(e, L) (with exact Loewy-3
+    {0, 1, 2, 3} Cartan-determinant spectrum and closed-form transfer-matrix
+    basic NCR counts, plus sporadic Loewy-4 counts 45 and 412) and ribbon
+    Brauer tree algebras B_K(T) (great iff e = 1, (e, m) = (2, 1), or
+    (e, m) = (3, 1); unimodularly great iff e = 1 or (e, m) = (2, 1); sharp
+    dimension thresholds 6 in general and 13 for multiplicity 1).
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.RT", "math.RA", "math.CO"]
+  msc2020: ["16G10", "16E10", "16G70", "16D50", "18G20", "05A15"]
+
+sources:
+  - title: "Complete Classification of Great Self-Injective Cyclic Nakayama Algebras and Brauer Tree Algebras"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_345357.tex"
+    relationship: "other"
+    note: "Complete classification of great and unimodularly great connected self-injective cyclic Nakayama algebras and finite-dimensional Brauer tree algebras over an arbitrary field K, resolving Question 1 affirmatively and Question 2 negatively for MathOverflow 345357; formalized across Mathoverflow345357.lean and six supporting modules under Mathoverflow345357/ with companion paper paper/mathoverflow_345357.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "On NCR for finite dimensional algebras"
+    authors:
+      - "Mare"
+    type: "website"
+    location: "https://mathoverflow.net/questions/345357"
+    relationship: "background"
+    note: "Source MathOverflow question 345357 (asked by Mare on November 6, 2019), asking for nontrivial great finite-dimensional algebras beyond K[X]/(X^n) and 2-simple multiplicity-1 Brauer tree algebras (Question 1) and whether all finite-dimensional Brauer tree algebras are great (Question 2)."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete self-contained proof in Mathoverflow345357 (34,075 lines across
+    Mathoverflow345357.lean and six supporting modules in Mathoverflow345357/,
+    each strictly under 10,000 lines) of all seventeen universe-polymorphic
+    exported theorems (with thirty-two tactic-free public definitions),
+    covering Cartan determinant existence and uniqueness, greatness of
+    K[X]/(X^n), the complete great and unimodular-great classifications of
+    connected self-injective cyclic Nakayama algebras N_K(e, L), infinite
+    non-local non-commutative (and non-symmetric) great families answering
+    Question 1, the closed-form Loewy-3 {0, 1, 2, 3} Cartan-determinant
+    spectrum and Loewy-4 basic NCR counts, symmetric Frobenius structure and
+    dimension of general ribbon Brauer tree algebras B_K(T), the complete
+    shape-independent great and unimodular-great classifications of B_K(T),
+    sign-sensitive greatness of all 3-edge multiplicity-1 Brauer tree algebras,
+    the star-to-Nakayama algebra isomorphism, and sharp dimension thresholds 6
+    and 13 with explicit line and star counterexamples refuting Question 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 4 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 345357 (asked by Mare on November 6, 2019); formalized across seven modules (each strictly under 10,000 lines) over twenty-seven selective non-deprecated Mathlib imports without sorry, decide tactic, native_decide, maxHeartbeats overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents developed the universal split stable-tube engine, cyclic transfer-matrix classification and Loewy-3 root-transition spectrum, Ferrers-staircase left-approximation splice, cyclic Nakayama and general ribbon Brauer tree Krause string-module realizations, formalized Mathoverflow345357.lean and its six supporting modules, and authored paper/mathoverflow_345357.tex."
+
+fidelity:
+  divergences: >-
+    None. All thirty-two public definitions in
+    Mathoverflow345357/DefsAndCartan.lean are tactic-free and encode the
+    standard definitions of left projective dimension, finite left global
+    dimension, Cartan determinant over an arbitrary field K (accounting for
+    division-algebra endomorphism dimensions of simple tops), NCRs, PNCRs,
+    unimodular PNCRs, great and unimodularly great algebras, symmetric
+    Frobenius algebras, basic module counts, bound-quiver cyclic Nakayama
+    algebras, and general finite ribbon Brauer trees and their bound-quiver
+    algebras; all seventeen exported theorem signatures are universe-polymorphic
+    and tactic-free and depend only on propext, Classical.choice, and
+    Quot.sound.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel under -DwarningAsError=true and mathlibStandardSet across all seven modules, leanchecker, and the official Lean 4 comparator across all seventeen exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity check against MathOverflow 345357, independent enumeration and transfer-matrix verification of Table 1 and all sporadic counts, and programmatic declaration alignment against paper/mathoverflow_345357.tex."
+
+alignment:
+  namespace: "Mathoverflow345357"
+  statements:
+    - source: "Theorem 1 (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.hasCartanDet_exists_unique"
+      module: "Mathoverflow345357.DefsAndCartan"
+      status: "proved"
+      note: "Existence and uniqueness of the integral Cartan determinant for every finite-dimensional algebra over an arbitrary field K."
+    - source: "Theorem 2(1) (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.truncatedPolynomial_isGreatAlgebra"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "For every field K and every n >= 1, the truncated polynomial algebra K[X]/(X^n) is both great and unimodularly great."
+    - source: "Theorem 2(1) (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.cyclicNakayama_ncr_imp_pncr"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Every finite-dimensional NCR of a connected self-injective cyclic Nakayama algebra N_K(e, L) (e >= 1, L >= 1) is a PNCR (Cartan determinant +1)."
+    - source: "Theorem 2(1) and Theorem 2.1(1) (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.cyclicNakayama_cartanDet_eq_stableMesh_minor"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Exact bijection equating basic faithful modules of N_K(e, h + 1) of Cartan determinant d with subsets S whose complementary stableMeshMatrix minor equals d."
+    - source: "Theorem 2(2) (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.cyclicNakayama_isGreatAlgebra_iff"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Complete iff classification: for e >= 1 and L >= 2, N_K(e, L) is great iff e = 1, L = 2, L = 3, (e, L) = (2, 4), or (e, L) = (3, 4)."
+    - source: "Theorem 2(2) (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.cyclicNakayama_isUnimodularGreatAlgebra_iff"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Complete iff classification: for e >= 1 and L >= 2, N_K(e, L) is unimodularly great iff e = 1, L = 2, L = 3, or (e, L) = (2, 4)."
+    - source: "Theorem 2(3) (paper/mathoverflow_345357.tex); affirmative resolution of Question 1"
+      lean: "Mathoverflow345357.question1_infinite_nontrivial_great_families"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Affirmative answer to Question 1: the infinite families N_K(e, 2) (e >= 2, dim 2e) and N_K(e, 3) (e >= 2, dim 3e, non-symmetric for e >= 3) are non-local, non-commutative, great, and unimodularly great."
+    - source: "Theorem 3(1) and Table 1 (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.cyclicNakayama_loewyThree_cartanDet_spectrum"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Exact {0, 1, 2, 3} Cartan-determinant distribution and closed-form transfer-matrix basic NCR count for N_K(e, 3) across all e >= 1."
+    - source: "Theorem 3(2) (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.cyclicNakayama_sporadic_basicNCR_card"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Exact sporadic Loewy-4 counts: 45 basic NCRs (0 of det -1) for N_K(2, 4), and 412 basic NCRs = 412 basic PNCRs with non-NCR modules of det -1 for N_K(3, 4)."
+    - source: "Theorem 4(1) (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.brauerTreeAlgebra_isSymmetric_and_finrank"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Symmetric Frobenius structure, Cartan determinant m * e + 1, and exact dimension sum_v m_v deg(v)^2 of B_K(T) for every finite Brauer tree T."
+    - source: "Theorem 4(1) (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.brauerTreeAlgebra_ncr_imp_pncr"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Every finite-dimensional NCR of an arbitrary Brauer tree algebra B_K(T) over any field K is a PNCR (Cartan determinant +1)."
+    - source: "Theorem 4(2) (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.brauerTreeAlgebra_isGreatAlgebra_iff"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Complete shape-independent classification: B_K(T) is great iff T has e = 1, (e, m) = (2, 1), or (e, m) = (3, 1)."
+    - source: "Theorem 4(2) (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.brauerTreeAlgebra_isUnimodularGreatAlgebra_iff"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Complete shape-independent classification: B_K(T) is unimodularly great iff T has e = 1 or (e, m) = (2, 1)."
+    - source: "Theorem 4(3) (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.brauerTreeAlgebra_three_edges_mult_one"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Every 3-edge multiplicity-1 Brauer tree algebra is great but not unimodularly great, with 412 basic NCRs and explicit det -1 non-NCR witnesses (realized in dimensions 10 and 12)."
+    - source: "Section 1.2 and Theorem 4 (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.brauerStar_algEquiv_cyclicNakayama"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Existence of the e-edge multiplicity-m star Brauer tree (e >= 1, m >= 1) and explicit K-algebra isomorphism onto N_K(e, m * e + 1)."
+    - source: "Theorem 4(4) (paper/mathoverflow_345357.tex)"
+      lean: "Mathoverflow345357.brauerTreeAlgebra_sharp_finrank_thresholds"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Sharp dimension bounds: every B_K(T) with dim <= 6 is great and unimodularly great (sharp at dim 7 for (2, 2)), and every multiplicity-1 B_K(T) with dim <= 13 is great (sharp at dim 14 for (4, 1))."
+    - source: "Theorem 4(4) (paper/mathoverflow_345357.tex); negative resolution of Question 2"
+      lean: "Mathoverflow345357.mathoverflow_345357"
+      module: "Mathoverflow345357"
+      status: "proved"
+      note: "Negative resolution of Question 2 over every field K (in general and for multiplicity 1), witnessed by the (2, 2) line (dim 7) and star (dim 10) and the (4, 1) line (dim 14) and star (dim 20) Brauer tree algebras."
