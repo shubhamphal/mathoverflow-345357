@@ -16,6 +16,8 @@ public import Mathlib.RingTheory.LocalRing.Defs
 
 @[expose] public section
 
+set_option maxSynthPendingDepth 3
+
 namespace Mathoverflow345357
 
 universe u

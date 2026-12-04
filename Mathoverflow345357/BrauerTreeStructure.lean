@@ -3489,6 +3489,7 @@ private lemma btProj_rk_cartan (K : Type u) [Field K] (T : BrauerTree) :
     · simp only [h, ↓reduceIte, Nat.sub_zero]; omega
   exact ⟨hP_rk, hhom_rk⟩
 
+set_option maxHeartbeats 800000 in
 lemma btProj_spec (K : Type u) [Field K] (T : BrauerTree) :
     let _ := T.instFintype; let _ := T.instDecidableEq; let _ := T.instDecidableRel
     (∀ j, Module.finrank K (btProj K T j) =
