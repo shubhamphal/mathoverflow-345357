@@ -3785,11 +3785,18 @@ lemma btProj_spec (K : Type u) [Field K] (T : BrauerTree) :
       simp only [Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm, map_sum,
         map_smul, Finsupp.coe_finsetSum, Finsupp.coe_smul, Finset.sum_apply, Pi.smul_apply,
         smul_eq_mul, h0, mul_ite, mul_one, mul_zero]
-      refine (Finset.sum_eq_single (Sum.inl i)
-        (fun b₂ _ hb => Finset.sum_eq_zero fun b₁ _ => if_neg fun h => hb h.2)
-        (fun hn => absurd (Finset.mem_univ _) hn)).trans ?_
-      rw [Finset.sum_eq_single (Sum.inl i) (fun b₁ _ hb => if_neg fun h => hb h.1)
-        (fun hn => absurd (Finset.mem_univ _) hn), if_pos ⟨rfl, rfl⟩, mul_comm]
+      rw [Finset.sum_eq_single (Sum.inl i)]
+      · rw [Finset.sum_eq_single (Sum.inl i)]
+        · rw [if_pos ⟨rfl, rfl⟩, mul_comm]
+        · intro b₁ _ hb
+          exact if_neg fun (h : b₁ = Sum.inl i ∧ Sum.inl i = Sum.inl i) => hb h.1
+        · intro hn
+          exact absurd (Finset.mem_univ _) hn
+      · intro b₂ _ hb
+        exact Finset.sum_eq_zero fun b₁ _ =>
+          if_neg fun (h : b₁ = Sum.inl i ∧ b₂ = Sum.inl i) => hb h.2
+      · intro hn
+        exact absurd (Finset.mem_univ _) hn
     have hu0 : B.repr u (Sum.inl i) = 0 :=
       hreprR j u ((hmemP j _).mp (eqv ⟨btE K T i, (hmemP i _).mpr (hidem i)⟩).2)
         (Sum.inl i) hij
